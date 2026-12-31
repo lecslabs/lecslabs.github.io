@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7f2">
+  <title>Lecs Labs</title>
+  <meta name="description" content="Independent software projects from Lecs Labs.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-8 -8 120 121'%3E%3Crect x='-8' y='-8' width='120' height='121' rx='20' fill='%23f8f7f2'/%3E%3Cpath fill='%23DE4522' d='M0 29L52 0L74 12.3L44 29L96 58L74 70.2Z'/%3E%3Cg transform='translate(0 10)'%3E%3Cpath fill='%231c1d1b' d='M0 29L74 70.3L104 53.6V78.3L74 95L0 53.7Z'/%3E%3C/g%3E%3C/svg%3E">
+  <script>
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('intro');
+    }
+  </script>
+  <style>
+    :root { color-scheme: light; --paper: #f8f7f2; --ink: #1c1d1b; --accent: #DE4522; --rule: #d6d6cd; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
+    .page { width: min(88%, 1320px); margin: auto; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
+    header, footer, a { display: flex; align-items: center; }
+    header, footer { justify-content: space-between; }
+    header { padding: clamp(22px, 4vh, 46px) 0; border-bottom: 1px solid var(--rule); }
+    .mark { width: 36px; height: auto; }
+    a { color: inherit; text-decoration: none; gap: .45em; }
+    a:hover { text-decoration: underline; text-underline-offset: 4px; }
+    a:focus-visible, .model:focus-visible { outline: 3px solid #165ab2; outline-offset: 5px; }
+    header a { font-size: 17px; letter-spacing: -.035em; font-weight: 600; }
+    .arrow { width: 1em; height: 1em; transition: transform .2s; }
+    a:hover .arrow { transform: translate(2px, -2px); }
+    main { flex: 1; display: grid; grid-template-columns: 45% 55%; align-items: center; padding: 22px 0; }
+    /* The same outlines stack on wide screens and sit side by side on phones. */
+    h1 {
+      margin: 0 0 0 -.014em;
+      font-size: clamp(96px, min(16.5vw, 26vh), 254px);
+      width: min(100%, 2.175em);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      aspect-ratio: 294 / 223;
+    }
+    h1 svg { display: block; width: 100%; height: auto; }
+    .intro h1:not(.playing) svg { visibility: hidden; }
+    .intro h1 svg { overflow: visible; }
+    .intro :is(header, main p, .model, footer) { opacity: var(--reveal, 0); pointer-events: none; }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    p { font-size: clamp(18px, 1.86vw, 28px); letter-spacing: -.038em; line-height: 1.3; margin: clamp(24px, 4vh, 52px) 0 0; }
+    .model {
+      --lift: 0px;
+      width: min(100%, 69vh);
+      justify-self: center;
+      margin: 0;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+    .model svg { display: block; width: 100%; overflow: visible; pointer-events: none; }
+    .top, .bottom { transition: transform .65s cubic-bezier(.23,1,.32,1); }
+    .top { transform: translateY(calc(-1 * var(--lift))); }
+    .bottom { transform: translateY(var(--lift)); }
+    @media (hover: hover) {
+      .model:hover { --lift: 55px; }
+    }
+    .model:focus-visible, .model.is-open { --lift: 55px; }
+    footer { padding: 24px 0 29px; border-top: 1px solid var(--rule); font-size: 14px; color: #52534d; letter-spacing: -.012em; }
+    @media (max-width: 720px) {
+      header { padding: 19px 0; }
+      .mark { width: 30px; }
+      header a { font-size: 16px; }
+      main { grid-template-columns: 1fr; align-content: center; gap: 26px; padding: 40px 0 30px; }
+      h1 { flex-direction: row; aspect-ratio: 601 / 106; width: min(100%, 4.28em); font-size: 18.25vw; }
+      h1 svg { width: calc(100% * 294 / 601); }
+      .intro h1 svg:first-of-type { z-index: 1; }
+      p { font-size: clamp(17px, 4.55vw, 23px); margin-top: 12px; }
+      .model { width: min(100%, 51vh, 435px); }
+      footer { padding: 19px 0 23px; font-size: 13px; }
+    }
+    @media (min-width: 721px) and (max-height: 680px) {
+      .model { width: min(100%, max(370px, 63vh)); }
+      h1 { font-size: min(16vw, 23vh); }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <svg class="mark" viewBox="0 0 104 105" aria-hidden="true">
+        <polygon fill="var(--accent)" points="52,0 74,12.3 44,29 96,58 74,70.2 0,29"/>
+        <polygon fill="currentColor" points="0,63.7 0,39 74,80.3 104,63.6 104,88.3 74,105"/>
+      </svg>
+      <a href="https://github.com/lecslabs">GitHub
+        <svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path id="external" d="M3 17 17 3M4 3h13v13"/>
+        </svg>
+      </a>
+    </header>
+    <main>
+      <div>
+        <h1>
+          <span class="visually-hidden">Lecs Labs</span>
+          <svg aria-hidden="true" viewBox="0 0 294 106" fill="currentColor" fill-rule="evenodd">
+            <g transform="translate(2 3)">
+              <polygon fill="var(--accent)" points="0,0 22,0 22,78 64,78 64,100 0,100"/>
+              <path transform="translate(66 0)" d="M75 69H21.6C23.4 77.9 29.8 83.4 39.1 83.4C46.7 83.4 51 80.1 54.1 76.3L72.1 82.6C66.5 94.3 54.9 101.5 38.5 101.5C16.2 101.5 0 85.8 0 63.5C0 42.2 16.6 25.5 38 25.5C62.1 25.5 77.6 43.6 75 69Z M21.9 55.5H54C52.4 47.4 46.3 42.7 38 42.7C30.1 42.7 24.2 47.2 21.9 55.5Z"/>
+              <path transform="translate(144 0)" d="M73.5 51.1L54 57.4C51.4 49.8 46.3 45.1 38 45.1C28 45.1 20.9 53 20.9 63.5C20.9 74 28 81.9 38 81.9C46.4 81.9 51.5 77.1 54 69.6L73.5 75.9C68.3 91.4 55 101.5 38 101.5C16.3 101.5 0 85.3 0 63.5C0 41.7 16.3 25.5 38 25.5C55 25.5 68.3 35.6 73.5 51.1Z"/>
+              <path transform="translate(221 0)" d="M62 44.5L44.4 50.6C42.5 45.8 38.4 42.3 31.4 42.3C25.3 42.3 21.8 44.6 21.8 48.1C21.8 58.8 63.2 51.4 63.2 77.1C63.2 92.1 50.8 101.5 32.3 101.5C15 101.5 4.4 94.8 0 82.1L18 75.6C20.3 81.7 25.7 84.4 32.8 84.4C39.5 84.4 42.7 82.1 42.7 78.6C42.7 68.3 1.4 75.7 1.4 49.2C1.4 35.4 13.4 25.5 31.7 25.5C47.4 25.5 57.9 32.5 62 44.5Z"/>
+            </g>
+          </svg>
+          <svg aria-hidden="true" viewBox="0 0 294 106" fill="currentColor" fill-rule="evenodd">
+            <g transform="translate(2 3)">
+              <polygon points="0,0 22,0 22,78 64,78 64,100 0,100"/>
+              <path transform="translate(66 0)" d="M76 63.5V100H56V91C51.3 97.5 43.4 101.5 33.7 101.5C14.5 101.5 0 85 0 63.5A38 38 0 0 1 76 63.5Z M20.6 63.5A17.4 18.4 0 1 1 55.4 63.5A17.4 18.4 0 1 1 20.6 63.5Z"/>
+              <path transform="translate(147 0)" d="M0 0H20.6V35.5C25.1 29.4 32.6 25.5 42.3 25.5C61.5 25.5 76 42 76 63.5A38 38 0 0 1 0 63.5Z M20.6 63.5A17.4 18.4 0 1 1 55.4 63.5A17.4 18.4 0 1 1 20.6 63.5Z"/>
+              <path transform="translate(226 0)" d="M62 44.5L44.4 50.6C42.5 45.8 38.4 42.3 31.4 42.3C25.3 42.3 21.8 44.6 21.8 48.1C21.8 58.8 63.2 51.4 63.2 77.1C63.2 92.1 50.8 101.5 32.3 101.5C15 101.5 4.4 94.8 0 82.1L18 75.6C20.3 81.7 25.7 84.4 32.8 84.4C39.5 84.4 42.7 82.1 42.7 78.6C42.7 68.3 1.4 75.7 1.4 49.2C1.4 35.4 13.4 25.5 31.7 25.5C47.4 25.5 57.9 32.5 62 44.5Z"/>
+            </g>
+          </svg>
+        </h1>
+        <p>Independent software projects.</p>
+      </div>
+      <figure class="model" tabindex="0" role="img" aria-label="Three L-shaped layers in vermilion, ivory and black">
+        <svg viewBox="0 0 600 600" aria-hidden="true" focusable="false">
+          <defs>
+            <pattern id="grid" width="21" height="21" patternUnits="userSpaceOnUse">
+              <circle cx="6" cy="6" r="1" fill="#bdc0b6"/>
+            </pattern>
+            <linearGradient id="accent-surface" x1="0" x2=".8" y1="0" y2="1">
+              <stop stop-color="#E56A4E"/><stop offset="1" stop-color="var(--accent)"/>
+            </linearGradient>
+            <linearGradient id="ivory" x1=".25" x2=".65" y1=".1" y2="1">
+              <stop stop-color="#eeede6"/><stop offset="1" stop-color="#fffef8"/>
+            </linearGradient>
+            <linearGradient id="graphite" x1="0" x2="1" y1="0" y2="1">
+              <stop stop-color="#50514b"/><stop offset="1" stop-color="#2c2d29"/>
+            </linearGradient>
+            <filter id="soft" x="-50%" y="-60%" width="210%" height="240%">
+              <feGaussianBlur stdDeviation="15"/>
+            </filter>
+            <path id="face" d="M300 0 408 41.4 292.8 159.8 484.8 233.4 420 300 120 185Z"/>
+            <clipPath id="outline"><use href="#face"/></clipPath>
+            <g id="plate" stroke="#22231e" stroke-width="1.8" stroke-linejoin="round">
+              <path d="M120 185 420 300v37L120 222Z" fill="var(--front)"/>
+              <path d="M420 300 484.8 233.4v37L420 337Z M292.8 159.8 408 41.4v37L292.8 196.8Z" fill="var(--side)"/>
+              <use href="#face" fill="var(--surface)"/>
+              <path d="M122 183.8 419.6 297.8 482 233.5" fill="none" stroke="white" stroke-opacity=".38" stroke-width="1.4"/>
+            </g>
+            <g id="shade" clip-path="url(#outline)">
+              <use href="#face" transform="translate(-12 -41)" filter="url(#soft)" opacity=".34" fill="#30291d"/>
+            </g>
+            <path id="cross" d="M-8 0H8M0 -8V8" stroke="#878a80" stroke-width="1.2"/>
+          </defs>
+          <rect x="6" y="6" width="588" height="588" fill="url(#grid)"/>
+          <use href="#cross" x="6" y="6"/><use href="#cross" x="594" y="6"/>
+          <use href="#cross" x="6" y="594"/><use href="#cross" x="594" y="594"/>
+          <path d="M120 89v438M408 33v381M485 145v319M420 168v397" stroke="#95978e" fill="none" stroke-width="1.2" stroke-dasharray="4 6"/>
+          <g class="bottom">
+            <use href="#face" transform="translate(-10 270)" filter="url(#soft)" fill="#373529" opacity=".23"/>
+            <g transform="translate(0 200)">
+              <use href="#plate" style="--front:#292a26;--side:#171815;--surface:url(#graphite)"/>
+              <use href="#shade"/>
+              <path d="M360 295l39 15" stroke="#10110e" stroke-linecap="round" stroke-width="7"/>
+              <path d="M360 295l9 3.5" stroke="#E77960" stroke-linecap="round" stroke-width="4"/>
+            </g>
+          </g>
+          <g transform="translate(0 131)">
+            <use href="#plate" style="--front:#e0ded5;--side:#b2b1a7;--surface:url(#ivory)"/>
+            <use href="#shade"/>
+          </g>
+          <g class="top">
+            <g transform="translate(0 62)">
+              <use href="#plate" style="--front:#C33D1E;--side:#8E2C16;--surface:url(#accent-surface)"/>
+              <g transform="matrix(1 .3833 -.973 1 302 27)" fill="#fff8e8">
+                <g transform="translate(.62 -.5) scale(.2381)">
+                  <path d="M0 29L52 0L74 12.3L44 29L96 58L74 70.2Z"/>
+                  <path transform="translate(0 10)" d="M0 29L74 70.3L104 53.6V78.3L74 95L0 53.7Z"/>
+                </g>
+              </g>
+            </g>
+          </g>
+        </svg>
+      </figure>
+    </main>
+    <footer>
+      <span>© Lecs Labs</span>
+      <a href="https://github.com/lecslabs/lecslabs.github.io">Page source
+        <svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><use href="#external"/></svg>
+      </a>
+    </footer>
+  </div>
+  <script>
+    // Orthographic projection. Both Ls have perpendicular arms in their own
+    // coordinate system. Pitch about X, then roll the view about Z.
+    const diagonal = Math.SQRT1_2;
+    const slope = 29 / 52;
+    const pitch = Math.acos(slope);
+    const mix = (a, b, u) => a + (b - a) * u;
+
+    function projection(x, y, scale, turn, tilt) {
+      const c = Math.cos(turn) * scale, s = Math.sin(turn) * scale;
+      const cp = Math.cos(tilt), sp = Math.sin(tilt);
+      return ([a, b, depth = 0]) => {
+        const h = b * cp + depth * sp;
+        return [x + c * a - s * h, y + s * a + c * h];
+      };
+    }
+
+    // Two printed profiles on a zero-depth sheet. Their projections have the
+    // same endpoints when edge-on. Only the facing profile is ever drawn.
+    const iconFace = [[0,0], [22,0], [22,52], [52,52], [52,74], [0,74]];
+    function flipRed({ from, to, ratio }, u, inline) {
+      const tilt = (Math.PI - pitch) * (1 - u);
+      const back = tilt > Math.PI / 2;
+      const outline = back ? iconFace : to;
+      const halfHeight = back ? 37 : 50;
+      const span = back ? 96 : 122;
+      const size = mix(96 * ratio, 122 * diagonal, u) / span;
+      const lift = inline ? 0 : 21 * Math.sin(Math.PI * u)
+        + 10 * (1 - u) * Math.sin(Math.PI * Math.sqrt(u));
+      const x = mix((from[3][0] + from[5][0]) / 2, 11, u);
+      const y = mix((from[3][1] + from[5][1]) / 2, 50, u) - lift * ratio;
+      const project = projection(x, y, size, -Math.PI / 4 * u, tilt);
+
+      // The stem stays the long arm on both sides of the flip.
+      return outline.map(([a, b]) => {
+        const dx = a - 11, dy = b - halfHeight;
+        return project([dx - dy, dx + dy]);
+      });
+    }
+
+    // Two vertical panels share the same fold. Their horizontal runs are
+    // (-74,-74) and (30,-30), whose dot product is zero. The entire ribbon
+    // turns as one object until the depth axis points straight at the viewer.
+    const halfDepth = 12.35 / Math.sin(pitch);
+    const ribbon = [
+      [-37,-37,halfDepth], [-37,-37,-halfDepth], [37,37,-halfDepth],
+      [67,7,-halfDepth], [67,7,halfDepth], [37,37,halfDepth]
+    ];
+    function standBlack({ from, ratio }, u) {
+      const x = mix((from[1][0] + from[5][0]) / 2, 11, u);
+      const y = mix((from[1][1] + from[5][1]) / 2, 44.5, u);
+      const uprightScale = 89 * diagonal / 74;
+      const size = mix(ratio, uprightScale, u);
+      const roll = Math.PI / 4 * u;
+
+      // The ribbon goes edge-on with 17 degrees of roll still to go.
+      // Use that remaining rotation to grow the stroke, ending with the red L.
+      const edgeOn = .62;
+      if (u < edgeOn) {
+        const tilt = pitch * (1 - u / edgeOn);
+        return ribbon.map(projection(x, y, size, roll, tilt));
+      }
+
+      // Keep the same pivot and foreshortened scale across the hairline.
+      const progress = (u - edgeOn) / (1 - edgeOn);
+      const weight = progress * progress * (2 - progress);
+      const r = 11 * weight;
+      const tip = mix(89 * 30 / 74, 53, weight);
+      const project = projection(x, y, size / uprightScale, roll - Math.PI / 4, 0);
+      return [
+        [-r, -44.5], [r, -44.5], [r, 44.5 - r],
+        [tip, 44.5 - r], [tip, 44.5 + r], [-r, 44.5 + r]
+      ].map(project);
+    }
+
+    // Animate a temporary copy so the original heading and its responsive layout stay intact.
+    function playIntro() {
+      const root = document.documentElement;
+      if (!root.classList.contains('intro')) return;
+
+      const heading = document.querySelector('h1');
+      const title = heading.cloneNode(true);
+      const events = new AbortController();
+      const options = { signal: events.signal };
+      let frame, start;
+      const fallback = setTimeout(finish, 4000);
+
+      function finish() {
+        cancelAnimationFrame(frame);
+        clearTimeout(fallback);
+        events.abort();
+        title.replaceWith(heading);
+        root.classList.remove('intro');
+        root.style.removeProperty('--reveal');
+      }
+
+      window.addEventListener('pagehide', finish, options);
+      window.addEventListener('resize', finish, options);
+      window.addEventListener('keydown', event => {
+        if (event.key === 'Tab' || event.key === 'Escape') finish();
+      }, options);
+      matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', finish, options);
+
+      heading.replaceWith(title);
+      const cx = root.clientWidth / 2, cy = root.clientHeight / 2;
+      const box = title.getBoundingClientRect();
+      const dx = cx - (box.left + box.width / 2);
+      const dy = cy - (box.top + box.height / 2);
+      const inline = getComputedStyle(title).flexDirection === 'row';
+      const logoScale = Math.min(160, cx * .46, cy * .4) / 105;
+      const plates = document.querySelectorAll('.mark polygon');
+
+      // Express the centered logo in the local coordinates of each word.
+      const words = Array.from(title.querySelectorAll('svg > g'), (group, index) => {
+        const { a: scale, e: x, f: y } = group.getScreenCTM();
+        const initial = group.querySelector('polygon');
+        const letters = Array.from(group.querySelectorAll('path'), path => ({
+          path, left: path.transform.baseVal.getItem(0).matrix.e
+        }));
+        const from = Array.from(plates[index].points, point => [
+          (cx - x - dx + (point.x - 52) * logoScale) / scale,
+          (cy - y - dy + (point.y - 52.5) * logoScale) / scale
+        ]);
+        const to = Array.from(initial.points, point => [point.x, point.y]);
+        return { group, initial, letters, from, to, scale, ratio: logoScale / scale };
+      });
+
+      function ease(time, first, last) {
+        const u = Math.max(0, Math.min(1, (time - first) / (last - first)));
+        return u * u * u * (u * (6 * u - 15) + 10);
+      }
+
+      function render(now) {
+        start ??= now;
+        const t = now - start;
+        const turnEnd = 1030;
+        const afterTurn = t - turnEnd;
+        if (afterTurn >= 1230) return finish();
+
+        const unfold = ease(t, 235, turnEnd);
+        const spread = [0, 110, 220].map(delay => ease(afterTurn - delay, 0, 360));
+        const dock = ease(afterTurn, 620, 1170);
+
+        words.forEach((word, index) => {
+          const { group, initial, letters, from, to, scale } = word;
+          // Grow the letters from their baseline without stretching their outlines.
+          let hiddenWidth = 0;
+          letters.forEach(({ path, left }, i) => {
+            const width = (letters[i + 1]?.left ?? 292) - left;
+            const size = spread[i];
+            path.setAttribute('transform', `translate(${left - hiddenWidth} ${100 * (1 - size)}) scale(${size})`);
+            path.setAttribute('opacity', ease(size, 0, .55));
+            hiddenWidth += width * (1 - size);
+          });
+
+          // Keep the name centered as it grows, with straight paths in the single-line layout.
+          const gap = inline ? (index === 0 ? hiddenWidth : 0) : hiddenWidth / 2;
+          const x = dx * (1 - dock) / scale + gap * unfold;
+          const y = dy * (1 - dock) / scale;
+          group.setAttribute('transform', `translate(${2 + x} ${3 + y})`);
+
+          let points = from;
+          if (unfold === 1) {
+            points = to;
+            initial.removeAttribute('stroke');
+          } else if (unfold > 0 && index === 0) {
+            points = flipRed(word, unfold, inline);
+          } else if (unfold > 0) {
+            points = standBlack(word, unfold);
+
+            // The edge-on ribbon has zero projected area. Trace its fold at
+            // hairline weight while the filled outline is below one pixel.
+            const width = Math.hypot(points[0][0] - points[1][0], points[0][1] - points[1][1]);
+            const hairline = 1.2 / scale - width;
+            if (hairline > 0) {
+              initial.setAttribute('stroke', 'currentColor');
+              initial.setAttribute('stroke-width', hairline);
+              initial.setAttribute('stroke-linejoin', 'round');
+            } else {
+              initial.removeAttribute('stroke');
+            }
+          }
+          initial.setAttribute('points', points.join(' '));
+        });
+
+        if (afterTurn > 870) root.style.setProperty('--reveal', ease(afterTurn, 870, 1230));
+        frame = requestAnimationFrame(render);
+      }
+
+      render(performance.now());
+      title.classList.add('playing');
+    }
+
+    // Touchscreens have no persistent hover. Tap the drawing to open or close it.
+    const model = document.querySelector('.model');
+    model.addEventListener('pointerup', event => {
+      if (event.isPrimary && event.pointerType === 'touch') {
+        model.classList.toggle('is-open');
+      }
+    });
+    model.addEventListener('blur', () => model.classList.remove('is-open'));
+    playIntro();
+  </script>
+</body>
+</html>
